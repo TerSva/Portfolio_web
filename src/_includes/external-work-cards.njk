@@ -1,0 +1,36 @@
+{% set workLanguage = lang | default('en') %}
+{% set languageLabels = externalWork.labels[workLanguage] %}
+{% for project in externalWork.projects %}
+  {% set labels = languageLabels[project.type] %}
+  <a class="work-project{% if project.featured %} work-project-featured{% endif %}" href="{{ project.href }}" target="_blank" rel="noopener" aria-label="{{ project.title }}. {{ labels.action }}" aria-describedby="{{ project.slug }}-link-hint"{% if project.type == 'study' %} hreflang="en"{% endif %}>
+    <div class="work-project-visual work-project-client-cover work-project-client-cover--{{ project.slug }}">
+      <div class="work-project-client-backdrop" aria-hidden="true"></div>
+      <div class="work-project-client-scene">
+        {% if project.slug == 'insights-prd' %}
+          {% set coverAlt = { cs: 'Kontaktní dialog Insights‑PRD přes mobilní úvodní stránku, vedle ní verze pro tablet a laptop.', en: 'The Insights‑PRD contact dialog over the mobile homepage, beside the tablet and laptop layouts.', de: 'Der Kontaktdialog über der mobilen Startseite von Insights‑PRD neben der Tablet- und Laptop-Ansicht.' } %}
+        {% elif project.slug == 'dental-academy' %}
+          {% set coverAlt = { cs: 'Úvodní stránka Dental Academy na laptopu a ceník ordinace na telefonu.', en: 'The Dental Academy homepage on a laptop and the clinic’s price list on a phone.', de: 'Startseite von Dental Academy auf einem Laptop und die Preisliste der Praxis auf einem Smartphone.' } %}
+        {% else %}
+          {% set coverAlt = { cs: 'Úvodní stránka Masáže Milada s navigací a nadpisem na pozadí z lněné látky.', en: 'The Masáže Milada homepage with its navigation and headline over a linen backdrop.', de: 'Startseite von Masáže Milada mit Navigation und Überschrift vor einem Leinenhintergrund.' } %}
+        {% endif %}
+        {% if project.slug == 'masaze-milada' %}
+          <picture>
+            <source media="(max-width: 760px)" srcset="{{ '/assets/masaze-milada/work-cover-mobile.webp' | url }}">
+            <img src="{{ '/assets/masaze-milada/work-cover.webp' | url }}" alt="{{ coverAlt[workLanguage] }}">
+          </picture>
+        {% else %}
+          <img src="{{ ('/assets/' + project.slug + '/work-cover.webp') | url }}" alt="{{ coverAlt[workLanguage] }}">
+        {% endif %}
+      </div>
+      <span class="work-project-visit" aria-hidden="true"></span>
+    </div>
+    <div class="work-project-copy">
+      <div class="work-project-title">
+        <h2>{{ project.title }}</h2>
+        <span class="work-project-tagline">{{ project.tagline[workLanguage] }}</span>
+      </div>
+      <p class="work-project-meta">{{ project.metadata[workLanguage] | replace(" · ", " · ") }} <span class="work-project-link-group">· <span class="work-project-link-destination">{{ labels.destination }}</span></span></p>
+      <p class="work-project-link-hint" id="{{ project.slug }}-link-hint">{{ languageLabels.newTabHint }}</p>
+    </div>
+  </a>
+{% endfor %}

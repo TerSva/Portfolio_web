@@ -1,0 +1,88 @@
+{
+  "labels": {
+    "cs": {
+      "study": {
+        "action": "Přečíst případovou studii · anglicky",
+        "destination": "Studie na Medium (EN)"
+      },
+      "website": {
+        "action": "Otevřít živý web",
+        "destination": "Živý web"
+      },
+      "newTabHint": "Otevře se v nové kartě prohlížeče"
+    },
+    "en": {
+      "study": {
+        "action": "Read the case study",
+        "destination": "Case study on Medium"
+      },
+      "website": {
+        "action": "Open the live site",
+        "destination": "Live site"
+      },
+      "newTabHint": "Opens in a new browser tab"
+    },
+    "de": {
+      "study": {
+        "action": "Fallstudie lesen · auf Englisch",
+        "destination": "Fallstudie auf Medium (EN)"
+      },
+      "website": {
+        "action": "Live-Website öffnen",
+        "destination": "Live-Website"
+      },
+      "newTabHint": "Öffnet sich in einem neuen Browser-Tab"
+    }
+  },
+  "projects": [
+    {
+      "title": "Insights‑PRD",
+      "type": "study",
+      "slug": "insights-prd",
+      "href": "https://medium.com/@terka.brittka/insights-prd-trust-before-the-first-session-7964713e970c",
+      "tagline": {
+        "cs": "Důvěra před prvním sezením",
+        "en": "Trust before the first session",
+        "de": "Vertrauen vor dem ersten Gespräch"
+      },
+      "metadata": {
+        "cs": "UX · UI · Prototyp",
+        "en": "UX · UI · Prototype",
+        "de": "UX · UI · Prototyp"
+      }
+    },
+    {
+      "title": "Dental Academy",
+      "type": "website",
+      "slug": "dental-academy",
+      "href": "https://dentalacademyas.cz/",
+      "tagline": {
+        "cs": "Responzivní web pro zubní ordinaci",
+        "en": "A responsive website for a dental practice",
+        "de": "Responsive Website für die Praxis"
+      },
+      "metadata": {
+        "cs": "Vizuální identita · UX · UI · Vývoj",
+        "en": "Visual identity · UX · UI · Development",
+        "de": "Visuelle Identität · UX · UI · Entwicklung"
+      }
+    },
+    {
+      "title": "Masáže Milada",
+      "type": "website",
+      "slug": "masaze-milada",
+      "featured": true,
+      "href": "https://www.masazemilada.cz/",
+      "tagline": {
+        "cs": "Ceník a kontakt po ruce",
+        "en": "Prices and contact within easy reach",
+        "de": "Preise und Kontakt schnell zur Hand"
+      },
+      "metadata": {
+        "cs": "Vizuální identita · UX · UI · Vývoj",
+        "en": "Visual identity · UX · UI · Development",
+        "de": "Visuelle Identität · UX · UI · Entwicklung"
+      }
+    }
+  ]
+}
